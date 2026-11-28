@@ -241,10 +241,12 @@ pub(crate) fn action(app: &Shared, name: &str) {
             let state = app.borrow().player.state();
             if matches!(state, State::Playing | State::Starting) {
                 pause(app);
+                Vec::new()
             } else if app.borrow().player.can_play() {
-                play(app, false);
+                play(app, false)
+            } else {
+                Vec::new()
             }
-            Vec::new()
         }
         "pause" => {
             pause(app);

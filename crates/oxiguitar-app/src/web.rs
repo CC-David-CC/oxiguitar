@@ -378,10 +378,10 @@ pub(crate) fn sound_set_missing() -> bool {
     SOUND.get() != Sound::Ready
 }
 
-/// Play or Play Selection before the sound set is here: it is fetched now (once), and the action runs once the player
-/// has it. True when the action was taken here.
+/// Starting playback before the sound set is here fetches it once, then runs the action when the player has it.
+/// True when the action was taken here.
 pub(crate) fn sound_set_first(action: &str) -> bool {
-    if !matches!(action, "play" | "play-selection") || SOUND.get() == Sound::Ready {
+    if !matches!(action, "play" | "play-pause" | "play-selection") || SOUND.get() == Sound::Ready {
         return false;
     }
     PLAY_WHEN_READY.set(Some(action.to_owned()));
