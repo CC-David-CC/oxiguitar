@@ -1383,6 +1383,7 @@ export component AppWindow inherits Window {
     in property <length> shortcut-right-column-width;
     in property <length> shortcut-popup-width;
     in property <[string]> about-lines;
+    in property <bool> workspace-files;
     // Help → About's donation button (links.rs opens the page in the browser).
     callback open-donation();
 
@@ -1741,13 +1742,13 @@ export component AppWindow inherits Window {
         // A click on the button must reach it; a click outside closes.
         close-policy: PopupClosePolicy.close-on-click-outside;
         // Donations (Mateus, 25 Oct 2026; the README's "Buy me a drink").
-        Rectangle { height: 1px; background: Palette.border; }
-        Text {
+        if !root.workspace-files : Rectangle { height: 1px; background: Palette.border; }
+        if !root.workspace-files : Text {
             text: "OxiGuitar is free. If it's useful to you, buy Mateus a drink, or chip in for the tokens that build it.";
             font-size: 12px;
             wrap: word-wrap;
         }
-        HorizontalLayout {
+        if !root.workspace-files : HorizontalLayout {
             spacing: 14px;
             alignment: start;
             // The QR code is black on transparent: on white, so it shows in the dark interface too.

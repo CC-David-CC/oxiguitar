@@ -706,6 +706,8 @@ fn main() -> Result<(), slint::PlatformError> {
     about.push("In the browser, Play loads GeneralUser GS 2.0.3 by S. Christian Collins.".to_owned());
     about.extend(about_folders(&startup.inventory.folders, args.safe_mode));
     ui.set_about_lines(lines(&about.iter().map(String::as_str).collect::<Vec<_>>()));
+    #[cfg(target_arch = "wasm32")]
+    ui.set_workspace_files(web::workspace());
     PLUGIN_TOOLS.with(|t| {
         *t.borrow_mut() = startup
             .plugins
